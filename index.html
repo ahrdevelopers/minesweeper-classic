@@ -1,0 +1,111 @@
+<!-- 1764930941576 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="./patch/_cloner-v3-37.js"></script>
+<script src="./patch/_cloner-monitor-v1-13.js?/y8=tyronegames/minesweeper-classic/"></script>
+<script src="./patch/y8/_cloner.js"></script>
+
+	<!-- Copyright Zygomatic.nl -->
+	<!-- Programming: Webgear.nl -->
+	<meta charset="utf-8">
+	<title>Minesweeper Classic</title>
+	<meta name="date" content="2016-12-01">
+	<meta name="gameCats" content="Classic,Puzzle">
+	<meta property="og:type" content="game">
+	<meta property="og:url" content="https://cdn.htmlgames.com/MinesweeperClassic/">
+	<meta property="og:title" content="Minesweeper Classic">
+	<meta property="og:image" content="https://cdn.htmlgames.com/MinesweeperClassic/img/icon/image-300x200.jpg">
+	<meta property="og:description" content=" The object of the game is to expose all cells on the minefield that do not contain mines.">
+	<meta name="viewport" content="initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=0,width=device-width,viewport-fit=cover">
+
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="theme-color" content="#000">
+	<link rel="manifest" href="manifest.json">
+	<link rel="shortcut icon" sizes="196x196" href="img/icon/icon-196x196.png">
+	<link rel="apple-touch-icon" href="img/icon/icon-196x196.png">
+
+	<link rel="stylesheet" type="text/css" href="css/game.css">
+
+	<script src="js/ThirdParty.js"></script>
+	<script src="js/jquery.min.js"></script>
+	<script src="js/words.en.js"></script>
+	<script src="js/game.js"></script>
+</head>
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+<div class="desc">
+	<h1>Minesweeper Classic</h1>
+	<p> The object of the game is to expose all cells on the minefield that do not contain mines.</p>
+</div>
+
+<div id="gameContainer">
+
+	<div id="loading"></div>
+
+	<div id="menuDiv">
+
+		<img src="img/title.png" alt="Minesweeper Classic" width="700" height="146" style="position:absolute;top:60px;left:50px">
+
+		<div class="menuButs">
+			<button type="button" class="awesome yellow" onclick="Game.startGame()" lang="word(4)"><!--Play--></button>
+			<button type="button" class="awesome black" onclick="Game.showHelp()" lang="word(7)"><!--Help--></button>
+			<button type="button" class="awesome black _hiscore_" onclick="ThirdParty.showLeaderboard()" lang="word(16)"><!--Hiscores--></button>
+			<button id="moreGamesBtn" type="button" class="awesome black" onclick="GameLib.moreGames()" lang="word(18)"><!--More games--></button>
+		</div>
+
+	</div><!--/.menuDiv-->
+
+	<div id="gameDiv" style="display:none;">
+		<div id="solved" onclick="$(this).fadeOut()"><div class="next"></div><div class="time"></div></div>
+
+		<div id="gameMenu">
+
+			<img src="img/title.png" alt="Minesweeper Classic" width="180" height="38" style="margin-top:18px;margin-left:10px">
+
+			<div style="width:100%;text-align:center;margin:20px 0">
+				<div id="tapMode" class="fmsprite flag"></div>
+			</div>
+
+			<div class="gameData">
+				<h3 lang="word(9)"><!--Level--></h3>
+				<div id="level"></div>
+				<h3 lang="word(101)"><!--Time--></h3>
+				<div id="timer">00:00:00</div>
+				<h3 lang="word(113)"><!--Marked--></h3>
+				<div id="marked">0</div>
+			</div>
+
+			<div id="menuButtons">
+				<div class="sprite pause" onclick="Game.pause()" lang="title:word(5)"></div>
+				<div class="sprite restart" onclick="Game.restart()" lang="title:word(103)"></div>
+			</div>
+
+			<div class="audio">
+				<div class="sprite music on" lang="title:word(11)" onclick="Game.toggleMusic()"></div>
+				<div class="sprite sound on" lang="title:word(12)" onclick="Game.toggleSound()"></div>
+			</div>
+
+		</div>
+
+		<div id="gameBoard">
+			<canvas id="board" width="576" height="432"></canvas>
+		</div>
+
+		<div id="banner" class="fancy"></div>
+
+	</div><!--/#gameDiv-->
+
+</div>
+
+<script>
+	var gameName = document.title;
+	GameLib.init(gameName, 800,480);
+</script>
+<noscript>
+This game needs Javascript. Click here for <a href="https://www.classicgame.com">Classic Games</a>.
+</noscript>
+</body>
+</html>
+
+
